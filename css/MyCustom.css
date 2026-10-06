@@ -207,30 +207,33 @@ h3 {
 }
 
 /* left column: image + name/time */
-#experience-list .col-4,
-#projects-list .col-4 {
-	flex: 0 0 220px;
+#experience-list .col-5,
+#projects-list .col-5 {
+	flex: 0 0 350px;
 	display: flex;
 	flex-direction: column;
 }
 
 /* right column: bullet list */
-#experience-list .col-8,
-#projects-list .col-8 {
+#experience-list .col-7,
+#projects-list .col-7 {
 	flex: 1;
 	min-width: 0;
 }
 
 #list-image {
-	width: 200px;
+	display: flex;
+  	justify-content: center;
+	width: 150px;
 	margin-bottom: var(--space-sm);
 	border: 3px solid var(--color-gold);
 	border-radius: 4px;
 	overflow: hidden;
+	
 }
 
 #list-image img {
-	width: 200px;
+	width: 150px;
 	height: auto;
 	display: block;
 }
