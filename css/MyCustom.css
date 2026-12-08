@@ -101,7 +101,8 @@ section h2 {
 }
 
 #introduction h1,
-h3 {
+#introduction-text .h4,
+#introduction-text .h5 {
 	font-style: italic;
 }
 
@@ -109,9 +110,19 @@ h3 {
 	color: var(--color-navy);
 }
 
-#introduction-text h3 {
+/* name + tagline: gray, and smaller than the "Hello," headline */
+#introduction-text .h4,
+#introduction-text .h5 {
 	margin-top: var(--space-xs);
 	color: var(--color-text-muted);
+}
+
+#introduction-text .h4 {
+	font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+}
+
+#introduction-text .h5 {
+	font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
 }
 
 #introduction img {
@@ -144,7 +155,7 @@ h3 {
 	border-top: 3px solid var(--color-gold);
 }
 
-#tech-stack .col-3 h4 {
+#tech-stack .col-3 .h4 {
 	margin-bottom: var(--space-xs);
 	color: var(--color-gold-bright);
 }
@@ -172,11 +183,11 @@ h3 {
 	flex: 1;
 }
 
-#degree-info h4 {
+#degree-info .h4 {
 	color: var(--color-navy);
 }
 
-#degree-info h5 {
+#degree-info .h5 {
 	margin-top: var(--space-xs);
 	font-weight: normal;
 	color: var(--color-text-muted);
@@ -247,12 +258,12 @@ h3 {
 	display: block;
 }
 
-.list-name-time h4 {
+.list-name-time .h4 {
 	margin-bottom: 4px;
 	color: var(--color-navy);
 }
 
-.list-name-time h5 {
+.list-name-time .h5 {
 	font-weight: normal;
 	color: var(--color-text-muted);
 }
@@ -434,12 +445,12 @@ img {
 		font-size: 1.6rem;
 	}
 
-	.list-name-time h4 {
+	.list-name-time .h4 {
 		font-size: 1.2rem;
 	}
 
-	.list-name-time h5,
-	#degree-info h5 {
+	.list-name-time .h5,
+	#degree-info .h5 {
 		font-size: 1rem;
 	}
 
