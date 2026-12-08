@@ -92,6 +92,12 @@
                                 <h3 class="h4">Kindred's Respite Game</h3>
                                 <p class="h5">Unity, C#, WebGL, Game Design</p>
                                 <p class="h5">December 2025</p>
+                                <!--play button only shows on desktop; phones/tablets get a note instead-->
+                                <button type="button" class="play-game-link desktop-only" data-game-open aria-haspopup="dialog" title="Play Kindred's Respite">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                                    <span class="visually-hidden">Play Kindred's Respite</span>
+                                </button>
+                                <p class="h5 mobile-only">Playable on desktop</p>
                             </div>
                         </div>
                         <div class="col-7 list-accomplishments">
@@ -327,5 +333,26 @@
                 <a href="mailto:melvin.60834@gmail.com" class="btn btn-outline-dark btn-lg">Email<span class="visually-hidden"> Melvin Vasquez</span></a>
             </div>
         </footer>
+
+        <!--Game drawer: slides up from the bottom. Paste the game link into data-game-url (and the href below)-->
+        <dialog id="game-drawer" class="game-drawer" aria-labelledby="game-drawer-title" data-game-url="https://meliboy.github.io/KindredsRespite/">
+            <div class="game-drawer-header">
+                <h2 id="game-drawer-title">Kindred's Respite</h2>
+                <div class="game-drawer-actions">
+                    <button type="button" class="game-drawer-btn" data-game-fullscreen hidden>Fullscreen</button>
+                    <a class="game-drawer-btn" href="https://meliboy.github.io/KindredsRespite/" target="_blank" rel="noopener noreferrer">Open in new tab<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <button type="button" class="game-drawer-btn game-drawer-close" data-game-close aria-label="Close game">&times;</button>
+                </div>
+            </div>
+            <div class="game-drawer-body">
+                <div class="game-start-screen" data-game-start-screen>
+                    <p>A goal-oriented Unity level with combat and enemy AI, built in C# and exported to WebGL.</p>
+                    <p>Best played with a keyboard and mouse. The game has sound.</p>
+                    <button type="button" class="game-start-btn" data-game-start autofocus>Start Game</button>
+                </div>
+                <div class="game-frame-wrap" data-game-frame hidden></div>
+            </div>
+        </dialog>
+        <script src="js/game-drawer.js" defer></script>
     </body>
 </html>

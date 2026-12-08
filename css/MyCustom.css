@@ -459,3 +459,217 @@ img {
 		font-size: 1rem;
 	}
 }
+
+/* =========================================================
+   Game drawer (Kindred's Respite) - desktop only
+   ========================================================= */
+
+/* show/hide based on screen size */
+.desktop-only {
+	display: none !important;
+}
+
+@media (min-width: 993px) {
+	.desktop-only {
+		display: inline-flex !important;
+	}
+
+	.mobile-only {
+		display: none !important;
+	}
+}
+
+.mobile-only {
+	font-style: italic;
+}
+
+/* small "Play" link under the project title */
+.play-game-link {
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	margin-top: var(--space-xs);
+	padding: 0 0 0 3px; /* nudges the triangle so it looks centered */
+	color: var(--color-gold-bright);
+	background-color: var(--color-navy-light);
+	border: 2px solid var(--color-gold);
+	border-radius: 50%;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.play-game-link:hover {
+	transform: scale(1.08);
+}
+
+.play-game-link:hover,
+.play-game-link:focus-visible {
+	color: var(--color-navy);
+	background-color: var(--color-gold);
+}
+
+.play-game-link:focus-visible,
+.game-drawer-btn:focus-visible,
+.game-start-btn:focus-visible {
+	outline: 3px solid #ffd166;
+	outline-offset: 3px;
+}
+
+/* stop the page behind from scrolling while the drawer is open */
+body.drawer-open {
+	overflow: hidden;
+}
+
+/* the drawer itself: pinned to the bottom, nearly full screen */
+.game-drawer {
+	position: fixed;
+	inset: auto 0 0 0;
+	width: 100%;
+	max-width: 100%;
+	height: calc(100vh - var(--space-md));
+	height: calc(100dvh - var(--space-md));
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-top: 2px solid var(--color-gold);
+	border-radius: 12px 12px 0 0;
+	background-color: var(--color-navy);
+	color: #d6dce5;
+}
+
+.game-drawer[open] {
+	display: flex;
+	flex-direction: column;
+	animation: drawer-slide-up 0.35s ease-out;
+}
+
+.game-drawer::backdrop {
+	background-color: rgba(6, 13, 26, 0.75);
+}
+
+@keyframes drawer-slide-up {
+	from { transform: translateY(100%); }
+	to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.game-drawer[open] {
+		animation: none;
+	}
+
+	.play-game-link:hover {
+		transform: none;
+	}
+}
+
+.game-drawer-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-sm);
+	padding: var(--space-sm) var(--space-md);
+	background-color: var(--color-navy-light);
+	border-bottom: 1px solid var(--color-gold);
+}
+
+.game-drawer-header h2 {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: bold;
+	color: var(--color-gold-bright);
+}
+
+.game-drawer-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+}
+
+.game-drawer-btn {
+	display: inline-flex;
+	align-items: center;
+	padding: var(--space-xxs) var(--space-sm);
+	font-size: 1rem;
+	color: var(--color-gold-bright);
+	background: transparent;
+	border: 1px solid var(--color-gold);
+	border-radius: 4px;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.game-drawer-btn:hover {
+	color: var(--color-navy);
+	background-color: var(--color-gold);
+}
+
+.game-drawer-btn[hidden] {
+	display: none;
+}
+
+.game-drawer-close {
+	font-size: 1.5rem;
+	line-height: 1;
+	padding: 0 var(--space-sm) var(--space-xxs);
+}
+
+.game-drawer-body {
+	flex: 1;
+	display: flex;
+	min-height: 0;
+}
+
+.game-start-screen {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-sm);
+	padding: var(--space-lg);
+	text-align: center;
+}
+
+.game-start-screen p {
+	max-width: 560px;
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+.game-start-btn {
+	margin-top: var(--space-sm);
+	padding: var(--space-sm) var(--space-lg);
+	font-size: 1.25rem;
+	font-weight: bold;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: var(--color-navy);
+	background-color: var(--color-gold);
+	border: 2px solid var(--color-gold);
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.game-start-btn:hover {
+	background-color: var(--color-gold-bright);
+}
+
+.game-start-screen[hidden],
+.game-frame-wrap[hidden] {
+	display: none;
+}
+
+.game-frame-wrap {
+	flex: 1;
+	display: flex;
+}
+
+.game-frame-wrap iframe {
+	flex: 1;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background-color: #000;
+}
