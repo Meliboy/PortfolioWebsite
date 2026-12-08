@@ -20,17 +20,22 @@
 
 body {
 	font-family: "Gill Sans", "Gill Sans MT", "Myriad Pro", "DejaVu Sans Condensed", Helvetica, Arial, "sans-serif";
-	padding: var(--space-md);
-	padding-top: 0;
+	margin: 0;
+	padding: 0;
 	color: var(--color-text);
 	background-color: #fafafa;
 }
 
 html {
 	scroll-behavior: smooth;
-	max-width: 1280px;
 	min-width: 300px;
+}
+
+/* header and footer span the full screen; the page content stays capped and centered */
+main {
+	max-width: 1280px;
 	margin: 0 auto;
+	padding: 0 var(--space-md);
 }
 
 /* ---- Nav: dark navy bar with gold text, like a champion select header ---- */
@@ -193,7 +198,8 @@ h3 {
 
 /* ---- Experience & Projects (shared structure) ---- */
 #experience-list .row,
-#projects-list .row {
+#projects-list .row,
+#leadership-list .row {
 	display: flex;
 	flex-wrap: nowrap;
 	align-items: flex-start;
@@ -202,13 +208,15 @@ h3 {
 }
 
 #experience-list .row:last-child,
-#projects-list .row:last-child {
+#projects-list .row:last-child,
+#leadership-list .row:last-child {
 	margin-bottom: 0;
 }
 
 /* left column: image + name/time */
 #experience-list .col-5,
-#projects-list .col-5 {
+#projects-list .col-5,
+#leadership-list .col-5 {
 	flex: 0 0 350px;
 	display: flex;
 	flex-direction: column;
@@ -216,12 +224,13 @@ h3 {
 
 /* right column: bullet list */
 #experience-list .col-7,
-#projects-list .col-7 {
+#projects-list .col-7,
+#leadership-list .col-7 {
 	flex: 1;
 	min-width: 0;
 }
 
-#list-image {
+.list-image {
 	display: flex;
   	justify-content: center;
 	width: 150px;
@@ -232,36 +241,36 @@ h3 {
 	
 }
 
-#list-image img {
+.list-image img {
 	width: 150px;
 	height: auto;
 	display: block;
 }
 
-#list-name-time h4 {
+.list-name-time h4 {
 	margin-bottom: 4px;
 	color: var(--color-navy);
 }
 
-#list-name-time h5 {
+.list-name-time h5 {
 	font-weight: normal;
 	color: var(--color-text-muted);
 }
 
 #exp-accomplishments ul,
-#list-accomplishments ul {
+.list-accomplishments ul {
 	padding-left: var(--space-md);
 	margin: auto;
 }
 
 #exp-accomplishments li,
-#list-accomplishments li {
+.list-accomplishments li {
 	padding-bottom: var(--space-xs);
 	line-height: 1.5;
 }
 
 #exp-accomplishments li::marker,
-#list-accomplishments li::marker {
+.list-accomplishments li::marker {
 	color: var(--color-gold);
 }
 
@@ -293,4 +302,149 @@ footer h2::after {
 	color: var(--color-navy) !important;
 	background-color: var(--color-gold) !important;
 	border-color: var(--color-gold) !important;
+}
+/* =========================================================
+   Responsive view sizes
+   Desktop (above 992px) is unchanged; these only kick in on
+   smaller screens.
+   ========================================================= */
+
+/* keep images from ever overflowing their container */
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* ---- Tablet (992px and below) ---- */
+@media (max-width: 992px) {
+	/* nav links stack in the collapsed menu, give them breathing room */
+	.navbar-nav .nav-link {
+		padding: var(--space-xs) 0;
+	}
+
+	/* skills: 2 x 2 grid instead of 4 across */
+	#tech-stack {
+		flex-wrap: wrap;
+	}
+
+	#tech-stack .col-3 {
+		flex: 1 1 calc(50% - var(--space-sm));
+		width: auto;
+		padding-top: var(--space-sm);
+		padding-bottom: var(--space-sm);
+	}
+
+	/* narrower left column for experience/projects/leadership */
+	#experience-list .col-5,
+	#projects-list .col-5,
+	#leadership-list .col-5 {
+		flex: 0 0 260px;
+		width: auto;
+	}
+
+	#introduction img {
+		width: 240px;
+	}
+}
+
+/* ---- Mobile landscape / small tablet (768px and below) ---- */
+@media (max-width: 768px) {
+	main {
+		padding: 0 var(--space-sm);
+	}
+
+	section {
+		padding-top: var(--space-lg);
+		padding-bottom: var(--space-md);
+	}
+
+	/* intro: photo on top, text centered underneath */
+	#introduction {
+		flex-direction: column-reverse;
+		gap: var(--space-md);
+		width: auto;
+		text-align: center;
+	}
+
+	#introduction img {
+		width: 200px;
+	}
+
+	/* entries: stack title block above the bullet list */
+	#experience-list .row,
+	#projects-list .row,
+	#leadership-list .row {
+		flex-direction: column;
+		gap: var(--space-sm);
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	#experience-list .col-5,
+	#projects-list .col-5,
+	#leadership-list .col-5,
+	#experience-list .col-7,
+	#projects-list .col-7,
+	#leadership-list .col-7 {
+		flex: 1 1 auto;
+		width: 100%;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	/* education: logo on top, text below */
+	#educ-box {
+		flex-direction: column-reverse;
+		text-align: center;
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	#degree-info,
+	#osu-logo {
+		width: 100%;
+	}
+
+	#educ-box img {
+		width: 150px;
+	}
+
+	footer .d-flex.gap-3 {
+		flex-wrap: wrap;
+	}
+}
+
+/* ---- Phone (576px and below) ---- */
+@media (max-width: 576px) {
+	/* skills: single column */
+	#tech-stack .col-3 {
+		flex: 1 1 100%;
+	}
+
+	#tech-stack {
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	#introduction img {
+		width: 160px;
+	}
+
+	section h2 {
+		font-size: 1.6rem;
+	}
+
+	.list-name-time h4 {
+		font-size: 1.2rem;
+	}
+
+	.list-name-time h5,
+	#degree-info h5 {
+		font-size: 1rem;
+	}
+
+	footer .btn-lg {
+		padding: var(--space-xs) var(--space-sm);
+		font-size: 1rem;
+	}
 }
