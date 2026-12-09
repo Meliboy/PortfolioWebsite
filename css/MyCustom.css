@@ -485,6 +485,7 @@ img {
 
 /* small "Play" link under the project title */
 .play-game-link {
+	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 52px;
@@ -672,4 +673,186 @@ body.drawer-open {
 	height: 100%;
 	border: 0;
 	background-color: #000;
+}
+
+/* ---- Presentation drawer: scrolls so the photo gallery can sit below the slides ---- */
+.game-drawer-body.drawer-scroll {
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-md);
+	padding: var(--space-md);
+	overflow-y: auto;
+}
+
+.presentation-frame {
+	position: relative;
+	flex: 0 0 auto;
+	width: 100%;
+	max-width: 1100px;
+	aspect-ratio: 16 / 9;
+	border: 2px solid var(--color-gold);
+	border-radius: 8px;
+	overflow: hidden;
+	background-color: #000;
+}
+
+.presentation-frame[hidden] {
+	display: none;
+}
+
+.presentation-frame iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.gallery-heading {
+	width: 100%;
+	max-width: 1100px;
+	margin: var(--space-sm) 0 0;
+	font-size: 1.35rem;
+	font-weight: bold;
+	color: var(--color-gold-bright);
+}
+
+@media (max-width: 768px) {
+	.game-drawer-header {
+		padding: var(--space-sm);
+	}
+
+	.game-drawer-header h2 {
+		font-size: 1.15rem;
+	}
+
+	.game-drawer-body.drawer-scroll {
+		padding: var(--space-sm);
+	}
+}
+
+/* =========================================================
+   "Más chisme" dropdown (Bath & Body Works details)
+   Lines up with the bullet list above it.
+   ========================================================= */
+.chisme {
+	margin-top: var(--space-sm);
+	padding-left: var(--space-md); /* same indent as the bullets */
+}
+
+.chisme summary {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-xs);
+	padding: var(--space-xxs) var(--space-sm);
+	font-weight: bold;
+	font-style: italic;
+	color: var(--color-navy);
+	border: 2px solid var(--color-gold);
+	border-radius: 999px;
+	cursor: pointer;
+	list-style: none;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* hide the browser's default triangle and draw our own chevron */
+.chisme summary::-webkit-details-marker {
+	display: none;
+}
+
+.chisme summary::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform 0.2s ease;
+}
+
+.chisme[open] summary::after {
+	transform: translateY(2px) rotate(-135deg);
+}
+
+.chisme summary:hover {
+	color: var(--color-gold-bright);
+	background-color: var(--color-navy-light);
+}
+
+.chisme summary:focus-visible {
+	outline: 3px solid #ffd166;
+	outline-offset: 3px;
+}
+
+.chisme-body {
+	margin-top: var(--space-sm);
+	padding: var(--space-sm) var(--space-md);
+	border-left: 3px solid var(--color-gold);
+	line-height: 1.5;
+}
+
+.chisme-facts {
+	margin: 0 0 var(--space-sm);
+}
+
+.chisme-facts div {
+	margin-bottom: var(--space-xs);
+}
+
+.chisme-facts dt {
+	display: inline;
+	color: var(--color-navy);
+}
+
+.chisme-facts dt::after {
+	content: ": ";
+}
+
+.chisme-facts dd {
+	display: inline;
+	margin: 0;
+}
+
+.chisme-body h4 {
+	margin: var(--space-md) 0 var(--space-xs);
+	font-size: 1.2rem;
+	font-weight: bold;
+	color: var(--color-navy);
+}
+
+.chisme-body h5 {
+	margin: var(--space-sm) 0 var(--space-xxs);
+	font-size: 1.05rem;
+	font-weight: bold;
+	color: var(--color-text-muted);
+}
+
+.chisme-body p {
+	margin: 0 0 var(--space-xxs);
+}
+
+.chisme-body ul {
+	margin: 0 0 var(--space-xs);
+	padding-left: var(--space-md);
+}
+
+.chisme-body li {
+	padding-bottom: var(--space-xxs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chisme summary,
+	.chisme summary::after {
+		transition: none;
+	}
+}
+
+@media (max-width: 768px) {
+	.chisme {
+		padding-left: 0;
+	}
+
+	.chisme-body {
+		padding: var(--space-xs) var(--space-sm);
+	}
 }

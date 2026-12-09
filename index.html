@@ -93,7 +93,7 @@
                                 <p class="h5">Unity, C#, WebGL, Game Design</p>
                                 <p class="h5">December 2025</p>
                                 <!--play button only shows on desktop; phones/tablets get a note instead-->
-                                <button type="button" class="play-game-link desktop-only" data-game-open aria-haspopup="dialog" title="Play Kindred's Respite">
+                                <button type="button" class="play-game-link desktop-only" data-drawer-open="game-drawer" aria-haspopup="dialog" title="Play Kindred's Respite">
                                     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
                                     <span class="visually-hidden">Play Kindred's Respite</span>
                                 </button>
@@ -158,14 +158,182 @@
                                 <h3 class="h4">Front-End Web Developer Intern @ Bath & Body Works</h3>
                                 <p class="h5">Columbus, Ohio</p>
                                 <p class="h5">May 2026 - December 2026</p>
+                                <button type="button" class="play-game-link" data-drawer-open="presentation-drawer" aria-haspopup="dialog" title="View my internship presentation">
+                                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                                    <span class="visually-hidden">View my Bath &amp; Body Works internship presentation</span>
+                                </button>
                             </div>
                         </div>
                         <div class="col-7 list-accomplishments">
                             <ul>
-                                <li>Translated Figma designs into responsive, interactive UI components using React and the internal Wick design system for a major platform relaunch.</li>
-                                <li>Implemented accessible UI states, ARIA labels, and formatted message wrappers to ensure intuitive usability across customer-facing flows.</li>
-                                <li>Collaborated daily with UX Designers, Product Managers, and QA engineers to refine Jira tickets, test staging builds in GitLab, and iterate on visual and interactive polish.</li>
+                                <li>Built and migrated 10+ interactive screens to a component-based design system, matching Figma specs across mobile and desktop.</li>
+                                <li>Designed UI state flows (loading, success, error, disabled, empty, sold out) with clear visual and spoken feedback.</li>
+                                <li>Added keyboard navigation and assistive-tech support to custom controls. The same skills apply to controller navigation and accessible game menus.</li>
+                                <li>Ran a theming migration from hard-coded colors to design tokens, keeping the UI consistent and easy to reskin.</li>
+                                <li>Fixed safe-area and responsive-layout bugs on mobile devices.</li>
+                                <li>Wrote automated tests for UI interaction states and worked closely with designers and QA in a cross-team relaunch.</li>
                             </ul>
+                            <!--Más chisme: native dropdown, works with keyboard + screen readers, no JS needed-->
+                            <details class="chisme">
+                                <summary>
+                                    <span lang="es">Más chisme</span>
+                                    <span class="visually-hidden">: the full breakdown of my Bath &amp; Body Works work</span>
+                                </summary>
+                                <div class="chisme-body">
+                                    <dl class="chisme-facts">
+                                        <div>
+                                            <dt>Stack</dt>
+                                            <dd>React 18, TypeScript, server-side rendering, an in-house design system, react-intl, Jest, React Testing Library</dd>
+                                        </div>
+                                        <div>
+                                            <dt>Scope</dt>
+                                            <dd>A redesign of the account, wishlist, sign-in and checkout screens for a national retailer's website.</dd>
+                                        </div>
+                                        <div>
+                                            <dt>By the numbers</dt>
+                                            <dd>109 merged commits &middot; 15 features and fixes shipped &middot; about 3,000 lines added and 2,250 removed &middot; 48 automated tests written</dd>
+                                        </div>
+                                    </dl>
+
+                                    <h4>1. Accessibility (WCAG)</h4>
+
+                                    <h5>Screen-reader labels for saved addresses</h5>
+                                    <p><strong>Problem:</strong> Every saved address had "Make default", "Edit" and "Delete" buttons, and a screen reader announced them all the same way. Users couldn't tell which address a button belonged to.</p>
+                                    <p><strong>Fix:</strong> Each button now announces its own address, for example "Edit: 123 Main St".</p>
+                                    <ul>
+                                        <li>Wrote logic that builds a short, readable street label and avoids repeating the second address line.</li>
+                                        <li>Changed the controls from links into real buttons.</li>
+                                        <li>Translated the labels and added tests for them.</li>
+                                    </ul>
+
+                                    <h5>Sold-out states that screen readers announce</h5>
+                                    <p><strong>Problem:</strong> On the wishlist, a product set that came in several options (sizes or scents) gave no clear sign when it was sold out.</p>
+                                    <p><strong>Fix:</strong></p>
+                                    <ul>
+                                        <li>The button changes to "Sold Out" and is disabled for both mouse and assistive tech.</li>
+                                        <li>Its label tells screen-reader users why.</li>
+                                        <li>The look matches the sold-out state on the product page.</li>
+                                        <li>Updated the tests for each button state.</li>
+                                    </ul>
+
+                                    <h5>Spoken loading status</h5>
+                                    <ul>
+                                        <li>Replaced a hand-built hidden "Adding to bag…" message with the design system's built-in loading announcement.</li>
+                                        <li>Screen-reader users now hear progress the same way on every add-to-bag button.</li>
+                                    </ul>
+
+                                    <h5>Keyboard access for Sign Out</h5>
+                                    <p><strong>Problem:</strong> The Sign Out control in the account menu couldn't be reached by keyboard or read by a screen reader.</p>
+                                    <p><strong>Fix:</strong> Gave it a button role, made it focusable, and made it work with both Enter and Space.</p>
+
+                                    <h5>Password requirements with live feedback</h5>
+                                    <ul>
+                                        <li>Each requirement on Create Account and Reset Password turns green as soon as it's met.</li>
+                                        <li>Replaced vague icon names ("checkmark icon", "empty circle icon") with spoken status: "Requirement met" or "Requirement not met".</li>
+                                        <li>Switched to theme colors with proper contrast and used the new design system's icons.</li>
+                                    </ul>
+
+                                    <h5>Recovering after an error</h5>
+                                    <ul>
+                                        <li>If removing a wishlist item failed, the Remove button stayed stuck in its loading state.</li>
+                                        <li>Fixed it so the button works again and the shopper can retry.</li>
+                                    </ul>
+
+                                    <h5>Mobile safe area</h5>
+                                    <ul>
+                                        <li>In the rewards points-expiry drawer, the last lines of text sat under the phone's bottom browser or app bar.</li>
+                                        <li>Added padding sized to the device's safe area so all the text can scroll into view. Desktop is unchanged.</li>
+                                    </ul>
+
+                                    <h4>2. Wishlist ("Love-It List") redesign</h4>
+
+                                    <h5>Visual and component rebuild</h5>
+                                    <ul>
+                                        <li>Rebuilt all wishlist buttons on the new design system:
+                                            <ul>
+                                                <li>Add to Bag, Remove and "Show more items"</li>
+                                                <li>single products, sets and products with several options</li>
+                                                <li>the quick-view popup</li>
+                                                <li>the empty view, the "not found" view and the private view</li>
+                                            </ul>
+                                        </li>
+                                        <li>Built a responsive flex layout that stays smooth at every screen width, and reworked the mobile layout.</li>
+                                        <li>Updated icons and their weights, the share icon and button colors.</li>
+                                        <li>Set a fixed 118px width for action buttons so labels of any length line up.</li>
+                                        <li>Kept product images from shrinking so they stay a constant size.</li>
+                                        <li>Made "View full details" a real link styled as a button, so it gets correct link behavior.</li>
+                                    </ul>
+
+                                    <h5>Sharing</h5>
+                                    <ul>
+                                        <li>Redesigned the "Share your Love-It List" flow and the copy-link button, which shows a "Copied!" confirmation.</li>
+                                        <li>Personalized the header with the customer's first name.</li>
+                                        <li>Added a separate header for when sharing is turned off.</li>
+                                    </ul>
+
+                                    <h5>Item redesign for the relaunch</h5>
+                                    <ul>
+                                        <li>Removed the item number from product rows, as the new design called for.</li>
+                                        <li>Renamed "Out of Stock" to "Sold Out" to match the rest of the site.</li>
+                                    </ul>
+
+                                    <h5>Test coverage</h5>
+                                    <ul>
+                                        <li>Wrote tests for the main page, Add to Bag, Remove, copy link, the loading states, and the shared and empty views.</li>
+                                        <li>Cleaned up and reorganized the existing Remove tests.</li>
+                                    </ul>
+
+                                    <h4>3. Account dashboard redesign</h4>
+                                    <ul>
+                                        <li><strong>Navigation:</strong>
+                                            <ul>
+                                                <li>Rebuilt the desktop side navigation.</li>
+                                                <li>Turned the mobile menu into an accordion.</li>
+                                                <li>Switched all links to the app's client-side router so pages change without a full reload.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Breadcrumbs:</strong> Moved them to the new design system with new copy. Later fixed them so they no longer show order numbers or wrap.</li>
+                                        <li><strong>Dashboard cards:</strong>
+                                            <ul>
+                                                <li>Rebuilt the cards and fixed text wrapping and padding.</li>
+                                                <li>The subscription card ("Scentscription") now shows only when the customer has an active subscription and the subscription service is turned on.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Spacing and theme:</strong>
+                                            <ul>
+                                                <li>Matched Figma spacing for the welcome header, promo banner and contact info.</li>
+                                                <li>Set an even 48px gap between the header and navigation on mobile and desktop.</li>
+                                                <li>Replaced hard-coded colors with design tokens and fixed header font weights.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Copy:</strong> Updated navigation, breadcrumbs, the dashboard header and Sign Out to the relaunch text, all translated.</li>
+                                        <li><strong>Testing:</strong> Updated the dashboard tests, including tests for when the subscription card shows or hides.</li>
+                                    </ul>
+
+                                    <h4>4. Sign-in, account creation and checkout</h4>
+                                    <ul>
+                                        <li><strong>Sign In page:</strong> Restyled the email and password fields with extra-large inputs, theme colors and spacing matched to the design.</li>
+                                        <li><strong>Create Account:</strong> Rebuilt the verification-email button on the new design system.</li>
+                                        <li><strong>Return to the same page after login:</strong> The login popup now remembers where the shopper started and brings them back after they sign in. Before, this depended on a click handler and didn't always work.</li>
+                                        <li><strong>Checkout sign-in:</strong> Updated the copy to match the relaunch.</li>
+                                    </ul>
+
+                                    <h4>5. Addresses and wallet</h4>
+                                    <ul>
+                                        <li><strong>Addresses:</strong> Rewrote the confirmation messages for adding, editing and deleting an address.</li>
+                                        <li><strong>Wallet:</strong> Fixed paragraph spacing in the payment-details disclaimer to match the design.</li>
+                                    </ul>
+
+                                    <h4>How I worked</h4>
+                                    <ul>
+                                        <li>Matched designs from Figma closely, at both mobile and desktop sizes.</li>
+                                        <li>Moved older UI code onto the new design system without breaking existing features, using design tokens instead of hard-coded values.</li>
+                                        <li>Kept shopper-facing text out of the code and translated through react-intl.</li>
+                                        <li>Built every interactive feature with all of its states: loading, success, error, disabled, empty and sold out.</li>
+                                        <li>Shipped through code review and automated linting, tests and builds, as part of a multi-team relaunch.</li>
+                                    </ul>
+                                </div>
+                            </details>
                         </div>
                      </div>
                     <!--OSU Course Grader-->
@@ -334,25 +502,55 @@
             </div>
         </footer>
 
-        <!--Game drawer: slides up from the bottom. Paste the game link into data-game-url (and the href below)-->
-        <dialog id="game-drawer" class="game-drawer" aria-labelledby="game-drawer-title" data-game-url="https://meliboy.github.io/KindredsRespite/">
+        <!--Game drawer: slides up from the bottom. desktop only. link goes in data-src (and the href below)-->
+        <dialog id="game-drawer" class="game-drawer media-drawer" aria-labelledby="game-drawer-title"
+                data-src="https://meliboy.github.io/KindredsRespite/"
+                data-frame-title="Kindred's Respite, playable game"
+                data-allow="fullscreen; autoplay; gamepad; pointer-lock"
+                data-desktop-only>
             <div class="game-drawer-header">
                 <h2 id="game-drawer-title">Kindred's Respite</h2>
                 <div class="game-drawer-actions">
-                    <button type="button" class="game-drawer-btn" data-game-fullscreen hidden>Fullscreen</button>
+                    <button type="button" class="game-drawer-btn" data-drawer-fullscreen hidden>Fullscreen</button>
                     <a class="game-drawer-btn" href="https://meliboy.github.io/KindredsRespite/" target="_blank" rel="noopener noreferrer">Open in new tab<span class="visually-hidden"> (opens in a new tab)</span></a>
-                    <button type="button" class="game-drawer-btn game-drawer-close" data-game-close aria-label="Close game">&times;</button>
+                    <button type="button" class="game-drawer-btn game-drawer-close" data-drawer-close aria-label="Close game">&times;</button>
                 </div>
             </div>
             <div class="game-drawer-body">
-                <div class="game-start-screen" data-game-start-screen>
+                <div class="game-start-screen" data-drawer-start-screen>
                     <p>A goal-oriented Unity level with combat and enemy AI, built in C# and exported to WebGL.</p>
                     <p>Best played with a keyboard and mouse. The game has sound.</p>
-                    <button type="button" class="game-start-btn" data-game-start autofocus>Start Game</button>
+                    <button type="button" class="game-start-btn" data-drawer-start autofocus>Start Game</button>
                 </div>
-                <div class="game-frame-wrap" data-game-frame hidden></div>
+                <div class="game-frame-wrap" data-drawer-frame hidden></div>
             </div>
         </dialog>
-        <script src="js/game-drawer.js" defer></script>
+
+        <!--Internship presentation drawer: works on every screen size.
+            data-src must be Canva's VIEW/EMBED link (Share > Embed), never the /edit link-->
+        <dialog id="presentation-drawer" class="game-drawer media-drawer" aria-labelledby="presentation-drawer-title"
+                data-src="https://www.canva.com/design/DAHQN2w1jFo/NxoWEls-pOOFq4X82lkhqQ/view?embed"
+                data-frame-title="Bath &amp; Body Works end-of-summer internship presentation"
+                data-allow="fullscreen">
+            <div class="game-drawer-header">
+                <h2 id="presentation-drawer-title">My Bath &amp; Body Works Internship</h2>
+                <div class="game-drawer-actions">
+                    <button type="button" class="game-drawer-btn" data-drawer-fullscreen hidden>Fullscreen</button>
+                    <a class="game-drawer-btn" href="https://www.canva.com/design/DAHQN2w1jFo/NxoWEls-pOOFq4X82lkhqQ/view" target="_blank" rel="noopener noreferrer">Open in Canva<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    <button type="button" class="game-drawer-btn game-drawer-close" data-drawer-close aria-label="Close presentation">&times;</button>
+                </div>
+            </div>
+            <div class="game-drawer-body drawer-scroll">
+                <div class="presentation-frame" data-drawer-frame hidden></div>
+
+                <h3 class="gallery-heading">Moments from the summer</h3>
+                <div class="presentation-frame" data-drawer-frame hidden
+                     data-src="https://www.canva.com/design/DAHRm8SwNxg/juZ7lbor00uySmwek73CvQ/view?embed"
+                     data-frame-title="Photos from my Bath &amp; Body Works internship with fellow interns"></div>
+                <a class="game-drawer-btn" href="https://www.canva.com/design/DAHRm8SwNxg/juZ7lbor00uySmwek73CvQ/view" target="_blank" rel="noopener noreferrer">Open photos in Canva<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+        </dialog>
+
+        <script src="js/drawers.js" defer></script>
     </body>
 </html>
